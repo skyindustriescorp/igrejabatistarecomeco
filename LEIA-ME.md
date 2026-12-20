@@ -22,7 +22,7 @@ Abre com dois cliques no `index.html` ou por qualquer servidor estático. Public
 - Lista real de ministérios.
 - WhatsApp da igreja (hoje os botões de contato abrem conversa no Instagram).
 - Tema do ano de 2027, quando sair.
-- Domínio próprio, se houver (hoje o endereço previsto é skyindustriescorp.github.io/igrejabatistarecomeco).
+- Domínio próprio, se houver (hoje o endereço previsto é ibrecomeco.online).
 
 ## Decisões técnicas da v1
 - Fontes Fraunces (títulos) e Figtree (texto) via Google Fonts. Próximo passo de performance: hospedar subconjunto WOFF2 local.
