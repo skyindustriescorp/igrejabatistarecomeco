@@ -1,0 +1,26 @@
+nome: Igreja Batista Recomeço
+slogan: Inspirar, Mudar, Crescer.
+endereco: Rua Monodora, 378
+bairro_cidade: Gardênia Azul, Rio de Janeiro
+endereco_completo: Rua Monodora, 378 - Gardênia Azul, Rio de Janeiro - RJ
+instagram: igrejabatistarecomeco
+youtube_canal: UCb6bBa4aac96uaNBrrMfPEA
+contato_link: https://ig.me/m/igrejabatistarecomeco
+contato_onde: Instagram
+horarios:
+  - dia: Quarta
+    hora: "19:30"
+    tipo: Culto
+    transmite: true
+  - dia: Quinta
+    hora: "19:30"
+    tipo: Oração
+    transmite: false
+  - dia: Domingo
+    hora: "10:00"
+    tipo: Culto
+    transmite: true
+  - dia: Domingo
+    hora: "19:00"
+    tipo: Culto
+    transmite: true

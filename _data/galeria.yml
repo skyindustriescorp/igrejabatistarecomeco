@@ -1,0 +1,102 @@
+# Galeria da página Mídia. A ordem aqui é a ordem no site.
+fotos:
+  - foto: /assets/img/fotos/f01-1440.webp
+    descricao: "Homem e mulheres de mãos levantadas em adoração durante o culto"
+    largura: 1440
+    altura: 1080
+    cor: "#504a44"
+  - foto: /assets/img/fotos/f02-1600.webp
+    descricao: "Mulher de vestido vermelho dança diante do palco iluminado de azul, com a cruz ao fundo"
+    largura: 4096
+    altura: 3072
+    cor: "#3f3761"
+  - foto: /assets/img/fotos/f03-1080.webp
+    descricao: "Abraço apertado entre um voluntário da recepção, de colete verde, e uma jovem"
+    largura: 1080
+    altura: 758
+    cor: "#817e61"
+  - foto: /assets/img/fotos/f04-1440.webp
+    descricao: "Músico canta e toca violão no palco"
+    largura: 1440
+    altura: 1080
+    cor: "#554a3b"
+  - foto: /assets/img/fotos/f06-1600.webp
+    descricao: "Pregador de camisa listrada fala ao microfone"
+    largura: 3024
+    altura: 2268
+    cor: "#544d4b"
+  - foto: /assets/img/fotos/f08-1440.webp
+    descricao: "A igreja reunida para uma foto no salão"
+    largura: 1440
+    altura: 1080
+    cor: "#413635"
+  - foto: /assets/img/fotos/f09-1080.webp
+    descricao: "Jovem de braços abertos diante do palco com a cruz iluminada"
+    largura: 1080
+    altura: 810
+    cor: "#444646"
+  - foto: /assets/img/fotos/f11-1440.webp
+    descricao: "Duas mulheres se abraçam no salão"
+    largura: 1440
+    altura: 1080
+    cor: "#4c4945"
+  - foto: /assets/img/fotos/f12-1600.webp
+    descricao: "Líder de louvor com violão levanta as mãos no palco"
+    largura: 2371
+    altura: 1778
+    cor: "#4b4340"
+  - foto: /assets/img/fotos/f14-1440.webp
+    descricao: "Mulher de mãos levantadas em oração"
+    largura: 1440
+    altura: 1080
+    cor: "#4d443e"
+  - foto: /assets/img/fotos/f15-1448.webp
+    descricao: "Voluntário da recepção cumprimenta um visitante na entrada"
+    largura: 1448
+    altura: 1086
+    cor: "#7f7d72"
+  - foto: /assets/img/fotos/f16-960.webp
+    descricao: "Grupo de mulheres de camiseta rosa reunidas em um encontro"
+    largura: 960
+    altura: 720
+    cor: "#6e594d"
+  - foto: /assets/img/fotos/f17-1440.webp
+    descricao: "Banda de louvor com violão e teclado"
+    largura: 1440
+    altura: 1080
+    cor: "#7a7067"
+  - foto: /assets/img/fotos/f18-1600.webp
+    descricao: "Mulher de vermelho adora de braços erguidos sob a luz azul do palco"
+    largura: 3646
+    altura: 2735
+    cor: "#502d68"
+  - foto: /assets/img/fotos/f20-1440.webp
+    descricao: "Pastor fala ao microfone diante de uma mesa com pães e frutas"
+    largura: 1440
+    altura: 1080
+    cor: "#413c3a"
+  - foto: /assets/img/fotos/f23-1600.webp
+    descricao: "Duas pessoas se abraçam no fim do culto"
+    largura: 2424
+    altura: 1817
+    cor: "#4d504f"
+  - foto: /assets/img/fotos/f24-1440.webp
+    descricao: "Dançarina gira um tecido transparente durante o louvor"
+    largura: 1440
+    altura: 1080
+    cor: "#403f3e"
+  - foto: /assets/img/fotos/f25-1440.webp
+    descricao: "Voluntários de camisa vermelha conversam na rua, à noite, durante uma ação da igreja"
+    largura: 1440
+    altura: 1080
+    cor: "#6a4647"
+  - foto: /assets/img/fotos/f27-1600.webp
+    descricao: "Voluntária da recepção, de colete verde, recebe uma visitante sorrindo"
+    largura: 3024
+    altura: 2268
+    cor: "#5e605b"
+  - foto: /assets/img/fotos/f28-1440.webp
+    descricao: "Grupo de jovens de camiseta azul apresentado no palco"
+    largura: 1440
+    altura: 1080
+    cor: "#434442"

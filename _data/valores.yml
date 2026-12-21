@@ -1,0 +1,24 @@
+intro: O que guia o jeito de ser da Recomeço, dentro e fora da igreja.
+provisorio: true
+itens:
+  - titulo: Jesus no centro
+    texto: "Tudo o que fazemos começa e termina nele: nas reuniões, nas casas e na vida."
+  - titulo: A Palavra
+    texto: A Bíblia é a nossa base. Queremos entendê-la e viver o que ela ensina.
+  - titulo: Oração
+    texto: Dependemos de Deus em tudo, e a oração é onde essa dependência acontece.
+  - titulo: Comunhão
+    texto: Ninguém caminha sozinho. Somos família, nas alegrias e nas lutas.
+  - titulo: Graça para recomeçar
+    texto: Recebemos cada pessoa como ela está, porque também fomos recebidos assim.
+  - titulo: Servir
+    texto: Usamos nossos dons para cuidar da igreja e do bairro, com alegria e excelência.
+missao: Levar pessoas a um encontro real com Jesus e caminhar com elas para que *recomecem*, cresçam na fé e sirvam ao próximo.
+missao_provisorio: true
+proposito:
+  - titulo: Inspirar
+    texto: Mostrar, com palavras e com a vida, que existe esperança em Jesus.
+  - titulo: Mudar
+    texto: Ajudar cada pessoa a deixar o que ficou para trás e viver algo novo.
+  - titulo: Crescer
+    texto: Formar discípulos maduros, que crescem juntos e levam outros a crescer.

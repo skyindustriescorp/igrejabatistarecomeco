@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.replace('no-js','js');(function(p){var q=p.replace(/(index)?\.html$/,'');if(q!==p&&history.replaceState)history.replaceState(null,'',(q||'/')+location.search+location.hash)})(location.pathname)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- assign geral = site.data.geral %}
+<title>{{ page.titulo }}</title>
+<meta name="description" content="{{ page.descricao | escape }}">
+<meta name="theme-color" content="#141f10">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="{{ site.url }}{{ page.canonico | default: '/' }}">
+<meta property="og:url" content="{{ site.url }}{{ page.canonico | default: '/' }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ geral.nome }}">
+<meta property="og:title" content="{{ page.og_titulo | default: page.titulo }}">
+<meta property="og:description" content="{{ page.og_descricao | default: page.descricao | escape }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Igreja Batista Recomeço com o lema Inspirar, Mudar, Crescer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&display=swap">
+{%- if page.home %}
+<link rel="preload" as="image" href="/assets/img/logo-knockout@2x.webp" type="image/webp">
+{%- endif %}
+<link rel="stylesheet" href="/assets/css/style.css">
+{%- if page.home %}
+{%- assign dias = "Domingo:Sunday,Segunda:Monday,Terça:Tuesday,Quarta:Wednesday,Quinta:Thursday,Sexta:Friday,Sábado:Saturday" | split: "," %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": {{ geral.nome | jsonify }},
+  "slogan": {{ geral.slogan | jsonify }},
+  "url": "{{ site.url }}/",
+  "address": {"@type": "PostalAddress", "streetAddress": {{ geral.endereco | append: " - " | append: geral.bairro_cidade | jsonify }}, "addressRegion": "RJ", "addressCountry": "BR"},
+  "sameAs": ["https://www.instagram.com/{{ geral.instagram }}/"],
+  "event": [{% for h in geral.horarios %}{% assign en = "" %}{% for d in dias %}{% assign p = d | split: ":" %}{% if p[0] == h.dia %}{% assign en = p[1] %}{% endif %}{% endfor %}
+    {"@type": "Event", "name": {{ h.tipo | append: " de " | append: h.dia | downcase | jsonify }}, "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/{{ en }}", "startTime": "{{ h.hora }}", "repeatFrequency": "P1W", "scheduleTimezone": "America/Sao_Paulo"}, "location": {"@type": "Place", "name": {{ geral.nome | jsonify }}, "address": {{ geral.endereco_completo | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+{%- endif %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}{% if page.secao %} data-secao="{{ page.secao }}"{% endif %}>
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-5 2v14l5-2 6 2 5-2V4l-5 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10 9.2 5 2.8-5 2.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="/" aria-label="{{ geral.nome }}, página inicial">
+      <img src="/assets/img/logo-knockout.webp" width="40" height="50" alt="">
+      <span class="brand-name"><small>Igreja Batista</small>Recomeço</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="bars" aria-hidden="true"><i></i><i></i></span><span class="label">Menu</span>
+      </button>
+      <div class="menu" id="menu">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="/quem-somos">Quem somos</a>
+        <a href="/celulas">Células</a>
+        <a href="/ministerios">Ministérios</a>
+        <a href="/pastores">Pastores</a>
+        <a href="/midia"{% if page.body_class == 'page-midia' %} aria-current="page" class="is-current"{% endif %}>Mídia</a>
+        <a class="btn btn-sm btn-leaf menu-cta" href="/visite" data-magnetic>Planeje sua visita<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+{{ content }}
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="f-brand">
+      <img src="/assets/img/logo-knockout.webp" width="48" height="60" alt="" loading="lazy">
+      <p><strong>{{ geral.nome }}</strong><span>{{ geral.slogan }}</span></p>
+    </div>
+    <div class="f-col">
+      <h2 class="f-t">Cultos</h2>
+      {% include horarios-agrupados.html %}<p>{% for gp in grupos %}{% assign g = gp | split: "|" %}{{ g[0] }} {{ g[1] }} · {{ g[2] }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+    </div>
+    <div class="f-col">
+      <h2 class="f-t">Endereço</h2>
+      <p>{{ geral.endereco }}<br>{{ geral.bairro_cidade }}</p>
+    </div>
+    <nav class="f-col" aria-label="Rodapé">
+      <h2 class="f-t">Navegue</h2>
+      <ul role="list">
+        <li><a href="/quem-somos">Quem somos</a></li>
+        <li><a href="/valores">Valores</a></li>
+        <li><a href="/celulas">Células</a></li>
+        <li><a href="/ministerios">Ministérios</a></li>
+        <li><a href="/pastores">Pastores</a></li>
+        <li><a href="/midia">Mídia</a></li>
+        <li><a href="https://www.youtube.com/channel/{{ geral.youtube_canal }}" target="_blank" rel="noopener">YouTube<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a href="https://www.instagram.com/{{ geral.instagram }}/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap f-base">
+    <p>© <span data-year>2026</span> {{ geral.nome }}</p>
+    <a class="to-top" href="#conteudo">Voltar ao topo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="toast-txt"></span></div>
+
+<script src="/assets/js/app.js" defer></script>
+{%- if page.body_class == 'page-midia' %}
+<script src="/assets/js/midia.js" defer></script>
+{%- endif %}
+</body>
+</html>

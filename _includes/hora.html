@@ -1,0 +1,1 @@
+{%- assign hp = include.h | split: ':' -%}{{ hp[0] | plus: 0 }}h{% if hp[1] and hp[1] != '00' %}{{ hp[1] }}{% endif %}

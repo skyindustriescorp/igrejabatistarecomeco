@@ -1,0 +1,16 @@
+# Site da Igreja Batista Recomeço (Jekyll, gerado pelo GitHub Pages)
+# O conteúdo editável fica em _data/ e é editado pelo Pages CMS (app.pagescms.org).
+title: Igreja Batista Recomeço
+url: https://ibrecomeco.online
+lang: pt-BR
+markdown: kramdown
+exclude:
+  - LEIA-ME.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .pages.yml
+  - .github
+  - vendor
+include:
+  - .well-known

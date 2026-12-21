@@ -1,0 +1,304 @@
+{%- assign geral = site.data.geral -%}
+{%- assign mapsq = geral.endereco_completo | url_encode | replace: '+', '%20' -%}
+<main id="conteudo">
+
+  <!-- HERO -->
+  {%- assign ini = site.data.inicio %}
+  <section class="hero" id="topo" aria-labelledby="hero-t">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="kicker rise" style="--i:0">{{ ini.chamada }}</p>
+        <h1 class="hero-t" id="hero-t">
+          <span class="line"><span class="rise" style="--i:1">{{ ini.titulo_linha_1 }}</span></span>
+          <span class="line"><span class="rise accent" style="--i:2">{{ ini.titulo_linha_2 }}</span></span>
+          <span class="line"><span class="rise" style="--i:3">{{ ini.titulo_linha_3 }}</span></span>
+        </h1>
+        <p class="hero-sub rise" style="--i:4">{{ ini.subtitulo }}</p>
+        <div class="hero-cta rise" style="--i:5">
+          <a class="btn btn-leaf" href="/visite" data-magnetic>Planeje sua visita<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-light" href="https://www.instagram.com/{{ geral.instagram }}/" target="_blank" rel="noopener"><svg class="ico ico-l" aria-hidden="true"><use href="#i-ig"/></svg>Siga no Instagram<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+      <figure class="hero-mark" aria-hidden="true">
+        <img src="/assets/img/logo-knockout@2x.webp" width="960" height="1194" alt="" fetchpriority="high">
+      </figure>
+    </div>
+    <a class="scroll-cue" href="#horarios" aria-label="Ver os horários dos cultos"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </section>
+
+  <!-- HORÁRIOS -->
+  <section class="times" id="horarios" aria-labelledby="horarios-t">
+    <div class="wrap times-in">
+      <div class="times-head">
+        <h2 class="h-label" id="horarios-t">Horários dos cultos</h2>
+        <p class="next" data-next aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="next-txt">{% for h in geral.horarios %}{{ h.dia }} {% include hora.html h=h.hora %}{% unless forloop.last %} · {% endunless %}{% endfor %}</span></p>
+      </div>
+      {%- assign nomes = "Domingo,Segunda,Terça,Quarta,Quinta,Sexta,Sábado" | split: "," %}
+      <ul class="slots" role="list">
+        {%- for h in geral.horarios %}{% assign dn = 0 %}{% for n in nomes %}{% if n == h.dia %}{% assign dn = forloop.index0 %}{% endif %}{% endfor %}
+        <li class="slot" data-day="{{ dn }}" data-time="{{ h.hora }}"><span class="slot-day">{{ h.dia }}</span><span class="slot-hour">{% include hora.html h=h.hora %}</span><span class="slot-what">{{ h.tipo }}</span></li>
+        {%- endfor %}
+      </ul>
+      <div class="addr">
+        <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+        <p><strong>{{ geral.endereco }}</strong> · {{ geral.bairro_cidade }}</p>
+        <div class="addr-actions">
+          <button class="btn btn-sm btn-line" type="button" data-copy="{{ geral.endereco_completo | escape }}"><span class="copy-ico"><svg class="ico i-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico i-b" aria-hidden="true"><use href="#i-check"/></svg></span><span class="btn-label">Copiar endereço</span></button>
+          <a class="btn btn-sm btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query={{ mapsq }}" target="_blank" rel="noopener">Como chegar<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- assign av = site.data.avisos %}
+  {%- if av.itens and av.itens.size > 0 %}
+  <!-- AVISOS (editáveis pelo editor do site) -->
+  <section class="news" id="avisos" aria-labelledby="avisos-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="avisos-t">{{ av.titulo_secao | default: "Avisos e eventos" }}</h2>
+      </div>
+      <ul class="news-list" role="list">
+        {%- for a in av.itens %}
+        <li class="news-item reveal" style="--i:{{ forloop.index0 | modulo: 3 }}">
+          {%- if a.imagem and a.imagem != "" %}
+          <figure class="news-photo">{% include foto.html src=a.imagem alt=a.titulo sizes="(max-width: 820px) 100vw, 33vw" lazy=true %}</figure>
+          {%- endif %}
+          <div class="news-body">
+            {%- if a.data and a.data != "" %}<p class="news-when">{{ a.data }}</p>{% endif %}
+            <h3>{{ a.titulo }}</h3>
+            {%- if a.texto %}{{ a.texto | markdownify }}{% endif %}
+            {%- if a.link and a.link != "" %}<a class="link" href="{{ a.link }}"{% if a.link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ a.link_texto | default: "Saiba mais" }}</a>{% endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+
+  <!-- QUEM SOMOS -->
+  {%- assign qs = site.data.quem_somos %}
+  <section class="about" id="quem-somos" aria-labelledby="quem-t">
+    <div class="giant-wrap" aria-hidden="true">
+      <p class="giant" data-letters>Recomeço</p>
+    </div>
+    <div class="wrap about-in">
+      <h2 class="h2 reveal" id="quem-t">Quem <em>somos</em></h2>
+      <div class="about-txt reveal" style="--i:1">
+        <p class="lead">{{ qs.destaque }}</p>
+        {{ qs.texto | markdownify }}
+        {%- if qs.provisorio %}
+        <span class="tag-prov">Texto provisório</span>
+        {%- endif %}
+      </div>
+    </div>
+    {%- if qs.foto and qs.foto != "" %}
+
+    <figure class="wrap photo-band reveal">{% include foto.html src=qs.foto alt=qs.foto_descricao sizes="(max-width: 1280px) 100vw, 1280px" lazy=true %}</figure>
+    {%- endif %}
+
+    <!-- NOSSA HISTÓRIA -->
+    <div class="wrap story" id="historia">
+      <div class="story-head reveal">
+        <h3 class="h3">Nossa história</h3>
+        <p>{{ qs.historia_intro }}</p>
+        {%- if qs.historia_provisorio %}
+        <span class="tag-prov">A ser escrito com os pastores</span>
+        {%- endif %}
+      </div>
+      <ol class="timeline" role="list" data-timeline>
+        {%- for t in qs.historia %}
+        <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">{{ t.quando }}</p><h4>{{ t.titulo }}</h4><p>{{ t.texto }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  {%- assign va = site.data.valores %}
+  <section class="values" id="valores" aria-labelledby="valores-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="valores-t">Nossos <em>valores</em></h2>
+        <p>{{ va.intro }}</p>
+        {%- if va.provisorio %}
+        <span class="tag-prov">Lista provisória</span>
+        {%- endif %}
+      </div>
+      <ol class="vlist" role="list">
+        {%- for v in va.itens %}
+        <li class="vrow reveal"><span class="vnum">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{{ v.titulo }}</h3><p>{{ v.texto }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <!-- MISSÃO E PROPÓSITO -->
+  <section class="mission" id="missao" aria-labelledby="missao-t">
+    <div class="wrap">
+      <div class="mission-top">
+        <h2 class="h-label light reveal" id="missao-t">Missão</h2>
+        <p class="mission-q reveal" style="--i:1">{{ va.missao | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        {%- if va.missao_provisorio %}
+        <span class="tag-prov light reveal" style="--i:2">Texto provisório</span>
+        {%- endif %}
+      </div>
+      <div class="purpose">
+        <h3 class="h-label light reveal">Propósito</h3>
+        <ol class="pwords" role="list">
+          {%- for p in va.proposito %}
+          <li class="pword reveal" style="--i:{{ forloop.index0 }}"><span class="pnum">{{ forloop.index }}</span><h4>{{ p.titulo }}</h4><p>{{ p.texto }}</p></li>
+          {%- endfor %}
+        </ol>
+        {%- if va.missao_provisorio %}
+        <span class="tag-prov light">Texto provisório</span>
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÉLULAS -->
+  {%- assign ce = site.data.celulas %}
+  {%- capture ico1 %}<path d="M8 22 24 9l16 13v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z"/><path d="M19 40V28h10v12"/>{% endcapture %}
+  {%- capture ico2 %}<path d="M24 40c-8-5-15-10.5-15-18a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 7.5-7 13-15 18Z"/>{% endcapture %}
+  {%- capture ico3 %}<path d="M24 13c-4-3-10-3.5-16-2v25c6-1.5 12-1 16 2 4-3 10-3.5 16-2V11c-6-1.5-12-1-16 2Z"/><path d="M24 13v25"/>{% endcapture %}
+  {%- capture ico4 %}<circle cx="17" cy="17" r="5"/><circle cx="31" cy="17" r="5"/><path d="M7 38c0-6 4.5-10 10-10s10 4 10 10M21 38c0-6 4.5-10 10-10s10 4 10 10"/>{% endcapture %}
+  {%- assign icos = ico1 | append: "§" | append: ico2 | append: "§" | append: ico3 | append: "§" | append: ico4 | split: "§" %}
+  <section class="cells" id="celulas" aria-labelledby="celulas-t">
+    <div class="wrap cells-in">
+      <div class="cells-copy">
+        <h2 class="h2 reveal" id="celulas-t">Células: a igreja <em>dentro de casa</em></h2>
+        <p class="lead reveal" style="--i:1">{{ ce.destaque }}</p>
+        <p class="reveal" style="--i:2">{{ ce.texto }}</p>
+        <a class="btn btn-leaf reveal" style="--i:3" href="{{ geral.contato_link }}" target="_blank" rel="noopener" data-magnetic>{{ ce.botao }}<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre conversa no {{ geral.contato_onde }} em nova aba)</span></a>
+        <p class="hint reveal" style="--i:4">{{ ce.dica }}</p>
+      </div>
+      <div class="cells-steps">
+        {%- if ce.foto and ce.foto != "" %}
+        <figure class="cells-photo reveal">{% include foto.html src=ce.foto alt=ce.foto_descricao sizes="(max-width: 820px) 100vw, 50vw" lazy=true %}</figure>
+        {%- endif %}
+        <h3 class="h-label reveal">Como é um encontro</h3>
+        <ol class="steps" role="list">
+          {%- for s in ce.passos %}{% assign k = forloop.index0 | modulo: 4 %}
+          <li class="step reveal" style="--i:{{ forloop.index0 }}">
+            <svg class="step-ico" viewBox="0 0 48 48" aria-hidden="true">{{ icos[k] }}</svg>
+            <div><h4>{{ s.titulo }}</h4><p>{{ s.texto }}</p></div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINISTÉRIOS -->
+  {%- assign mi = site.data.ministerios %}
+  <section class="mins" id="ministerios" aria-labelledby="min-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="min-t"><em>Ministérios</em></h2>
+        <p>{{ mi.intro }}</p>
+        {%- if mi.provisorio %}
+        <span class="tag-prov">Lista provisória</span>
+        {%- endif %}
+      </div>
+      <div class="mlist">
+        {%- for m in mi.itens %}
+        <details class="mitem reveal" name="min"><summary><span class="m-name">{{ m.nome }}</span><span class="m-plus" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="m-body">{{ m.texto | markdownify }}</div></details>
+        {%- endfor %}
+      </div>
+      <p class="hint center reveal">Quer servir em algum ministério? <a class="link" href="{{ geral.contato_link }}" target="_blank" rel="noopener">Fale com a gente no {{ geral.contato_onde }}<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+    </div>
+  </section>
+
+  <!-- PASTORES -->
+  {%- assign pa = site.data.pastores %}
+  <section class="pastors" id="pastores" aria-labelledby="pastores-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="pastores-t">Nossos <em>pastores</em></h2>
+        <p>{{ pa.intro }}</p>
+        {%- if pa.provisorio %}
+        <span class="tag-prov">Fotos e história em breve</span>
+        {%- endif %}
+      </div>
+      <div class="pgrid">
+        {%- for p in pa.itens %}
+        <article class="pcard reveal" style="--i:{{ forloop.index0 }}">
+          {%- if p.foto and p.foto != "" %}
+          <div class="arch arch-photo">{% include foto.html src=p.foto alt=p.nome sizes="(max-width: 820px) 60vw, 280px" lazy=true %}</div>
+          {%- else %}
+          {%- assign ini_p = p.nome | split: " " | last | slice: 0 %}
+          <div class="arch" aria-hidden="true"><span>{{ ini_p }}</span></div>
+          {%- endif %}
+          <h3>{{ p.nome }}</h3>
+          {{ p.texto | markdownify }}
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- MÍDIA (chamada) -->
+  {%- assign gf = site.data.galeria.fotos %}
+  <section class="media-teaser" id="midia" aria-labelledby="midia-t">
+    <div class="wrap mt-in">
+      <div class="mt-copy">
+        <h2 class="h2 reveal" id="midia-t">Culto <em>ao vivo</em> e fotos</h2>
+        <p class="lead reveal" style="--i:1">Não pôde vir? Os cultos são transmitidos no YouTube, e os anteriores ficam guardados para você rever.</p>
+        <div class="mt-cta reveal" style="--i:2">
+          <a class="btn btn-leaf" href="/midia" data-magnetic><svg class="ico ico-l" aria-hidden="true"><use href="#i-play"/></svg>Assistir aos cultos</a>
+          <a class="btn btn-line" href="/midia#fotos">Ver as fotos<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      {%- if gf.size > 2 %}{% assign g0 = gf[0].foto %}{% assign g1 = gf[1].foto %}{% assign g2 = gf[2].foto %}
+      <a class="mt-mosaic reveal" style="--i:1" href="/midia#fotos" aria-label="Ver as fotos da igreja">
+        <span class="mt-a">{% include foto.html src=g0 alt="" sizes="(max-width: 820px) 66vw, 30vw" lazy=true %}</span>
+        <span class="mt-b">{% include foto.html src=g1 alt="" sizes="(max-width: 820px) 33vw, 15vw" lazy=true %}</span>
+        <span class="mt-c">{% include foto.html src=g2 alt="" sizes="(max-width: 820px) 33vw, 15vw" lazy=true %}</span>
+      </a>
+      {%- endif %}
+    </div>
+  </section>
+
+  <!-- VISITE -->
+  <section class="visit" id="visite" aria-labelledby="visite-t">
+    <div class="wrap visit-in">
+      <div class="visit-copy">
+        <h2 class="h2 light reveal" id="visite-t">Venha nos <em>visitar</em></h2>
+        <p class="lead reveal" style="--i:1">{{ site.data.visite.texto }}</p>
+        <dl class="vinfo reveal" style="--i:2">
+          {%- include horarios-agrupados.html %}
+          {%- for gp in grupos %}{% assign g = gp | split: "|" %}
+          <div><dt>{{ g[0] }}</dt><dd>{{ g[1] }} · {{ g[2] }}</dd></div>
+          {%- endfor %}
+          <div><dt>Endereço</dt><dd>{{ geral.endereco }} · {{ geral.bairro_cidade }}</dd></div>
+        </dl>
+        <div class="visit-cta reveal" style="--i:3">
+          <a class="btn btn-leaf" href="https://www.google.com/maps/search/?api=1&amp;query={{ mapsq }}" target="_blank" rel="noopener" data-magnetic>Como chegar<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
+          <button class="btn btn-ghost-light" type="button" data-copy="{{ geral.endereco_completo | escape }}"><span class="copy-ico"><svg class="ico i-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico i-b" aria-hidden="true"><use href="#i-check"/></svg></span><span class="btn-label">Copiar endereço</span></button>
+        </div>
+      </div>
+      <div class="map reveal" style="--i:2" data-map="https://www.google.com/maps?q={{ mapsq }}&amp;output=embed">
+        <div class="map-ph">
+          <svg class="ico map-ico" aria-hidden="true"><use href="#i-map"/></svg>
+          <p>O mapa só carrega quando você pedir, para o site ficar leve.</p>
+          <button class="btn btn-sm btn-line-light" type="button" data-map-load>Mostrar mapa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig" aria-labelledby="ig-t">
+    <div class="wrap ig-in">
+      <h2 class="h-label reveal" id="ig-t">Acompanhe a Recomeço</h2>
+      <a class="ig-handle reveal" style="--i:1" href="https://www.instagram.com/{{ geral.instagram }}/" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>@{{ geral.instagram }}</span><svg class="ico ig-arrow" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre o Instagram em nova aba)</span>
+      </a>
+      <p class="reveal" style="--i:2">Avisos, fotos dos cultos e a programação da semana saem primeiro por lá.</p>
+    </div>
+  </section>
+
+</main>

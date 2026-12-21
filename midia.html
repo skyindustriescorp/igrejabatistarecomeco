@@ -1,0 +1,125 @@
+---
+layout: base
+body_class: page-midia
+titulo: Mídia · Cultos ao vivo, cultos anteriores e fotos · Igreja Batista Recomeço
+og_titulo: Mídia · Igreja Batista Recomeço
+descricao: Assista aos cultos da Igreja Batista Recomeço ao vivo pelo YouTube, reveja os cultos anteriores e veja as fotos da igreja.
+og_descricao: Cultos ao vivo, cultos anteriores e fotos da Igreja Batista Recomeço.
+canonico: /midia
+---
+{%- comment -%} Agenda das transmissões (horários marcados como "transmite" no editor) {%- endcomment -%}
+{%- assign nomes = "Domingo,Segunda,Terça,Quarta,Quinta,Sexta,Sábado" | split: "," -%}
+{%- capture agenda -%}[{% assign first = true %}{% for h in site.data.geral.horarios %}{% if h.transmite %}{% assign dn = 0 %}{% for n in nomes %}{% if n == h.dia %}{% assign dn = forloop.index0 %}{% endif %}{% endfor %}{% assign hp = h.hora | split: ':' %}{% unless first %},{% endunless %}{"d":{{ dn }},"h":{{ hp[0] | plus: 0 }},"m":{{ hp[1] | plus: 0 }}}{% assign first = false %}{% endif %}{% endfor %}]{%- endcapture -%}
+<main id="conteudo">
+
+  <!-- AO VIVO -->
+  <section class="live" id="ao-vivo" aria-labelledby="live-t">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap live-in">
+      <div class="live-copy">
+        <p class="kicker">Mídia · Igreja Batista Recomeço</p>
+        <h1 class="h2 light" id="live-t">Culto <em>ao vivo</em></h1>
+        <p class="live-status" data-live-status aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-status-txt">Os cultos são transmitidos no YouTube.</span></p>
+        <p class="live-sub">Não pôde vir? Assista daqui, de onde você estiver. Quando o culto começa, a transmissão abre neste espaço.</p>
+        <div class="live-cta">
+          <a class="btn btn-leaf" href="https://www.youtube.com/channel/{{ site.data.geral.youtube_canal }}/live" target="_blank" rel="noopener" data-magnetic><svg class="ico ico-l" aria-hidden="true"><use href="#i-yt"/></svg>Abrir no YouTube<span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="btn btn-ghost-light" href="https://www.youtube.com/channel/{{ site.data.geral.youtube_canal }}?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal<span class="sr-only"> (abre o YouTube em nova aba)</span></a>
+        </div>
+      </div>
+
+      <div class="player" data-player data-agenda="{{ agenda | escape }}" data-live="{{ site.data.geral.youtube_canal }}" data-last="UULV{{ site.data.geral.youtube_canal | slice: 2, 40 }}">
+        <picture>
+          <source type="image/avif" srcset="/assets/img/fotos/f09-960.avif 960w, /assets/img/fotos/f09-1080.avif 1080w" sizes="(max-width: 820px) 100vw, 60vw">
+          <img class="player-poster" src="/assets/img/fotos/f09-960.webp" srcset="/assets/img/fotos/f09-960.webp 960w, /assets/img/fotos/f09-1080.webp 1080w" sizes="(max-width: 820px) 100vw, 60vw" width="1080" height="810" alt="" fetchpriority="high">
+        </picture>
+        <div class="player-ui">
+          <p class="player-badge" data-player-badge>Transmissão</p>
+          <p class="player-msg" data-player-msg>A transmissão abre aqui quando o culto começa.</p>
+          <div class="player-actions">
+            <button class="play" type="button" data-play="live"><span class="play-ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span class="play-label">Abrir transmissão ao vivo</span></button>
+            <button class="play play-2" type="button" data-play="last"><span class="play-ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span class="play-label">Assistir ao último culto</span></button>
+          </div>
+          <p class="player-note">O vídeo só carrega quando você clicar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTOS ANTERIORES -->
+  <section class="archive" id="anteriores" aria-labelledby="ant-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="ant-t">Cultos <em>anteriores</em></h2>
+        <p>Todos os cultos transmitidos ficam guardados no canal. Escolha uma lista e dê o play; no player, o ícone de lista mostra os outros vídeos.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Listas de vídeos">
+        <button class="tab" type="button" role="tab" id="tab-cultos" aria-controls="pane-cultos" aria-selected="true">Cultos transmitidos</button>
+        <button class="tab" type="button" role="tab" id="tab-videos" aria-controls="pane-videos" aria-selected="false" tabindex="-1">Mensagens e vídeos</button>
+      </div>
+      <div class="pane reveal" id="pane-cultos" role="tabpanel" aria-labelledby="tab-cultos">
+        <div class="player player-light" data-player data-list="UULV{{ site.data.geral.youtube_canal | slice: 2, 40 }}">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/fotos/f06-960.avif 960w, /assets/img/fotos/f06-1600.avif 1600w" sizes="(max-width: 1280px) 100vw, 1180px">
+            <img class="player-poster" src="/assets/img/fotos/f06-960.webp" srcset="/assets/img/fotos/f06-960.webp 960w, /assets/img/fotos/f06-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1180px" width="3024" height="2268" alt="" loading="lazy">
+          </picture>
+          <div class="player-ui">
+            <p class="player-badge">Playlist do canal</p>
+            <p class="player-msg">Cultos de quarta e domingo, do mais recente para o mais antigo.</p>
+            <div class="player-actions">
+              <button class="play" type="button" data-play="list"><span class="play-ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span class="play-label">Assistir aos cultos</span></button>
+            </div>
+          </div>
+        </div>
+        <a class="link more" href="https://www.youtube.com/playlist?list=UULV{{ site.data.geral.youtube_canal | slice: 2, 40 }}" target="_blank" rel="noopener">Ver a lista completa no YouTube<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+      <div class="pane" id="pane-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+        <div class="player player-light" data-player data-list="UULF{{ site.data.geral.youtube_canal | slice: 2, 40 }}">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/fotos/f12-960.avif 960w, /assets/img/fotos/f12-1600.avif 1600w" sizes="(max-width: 1280px) 100vw, 1180px">
+            <img class="player-poster" src="/assets/img/fotos/f12-960.webp" srcset="/assets/img/fotos/f12-960.webp 960w, /assets/img/fotos/f12-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1180px" width="2371" height="1778" alt="" loading="lazy">
+          </picture>
+          <div class="player-ui">
+            <p class="player-badge">Playlist do canal</p>
+            <p class="player-msg">Mensagens e outros vídeos publicados pela igreja.</p>
+            <div class="player-actions">
+              <button class="play" type="button" data-play="list"><span class="play-ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span class="play-label">Assistir aos vídeos</span></button>
+            </div>
+          </div>
+        </div>
+        <a class="link more" href="https://www.youtube.com/playlist?list=UULF{{ site.data.geral.youtube_canal | slice: 2, 40 }}" target="_blank" rel="noopener">Ver a lista completa no YouTube<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="gallery" id="fotos" aria-labelledby="fotos-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="fotos-t"><em>Fotos</em></h2>
+        <p>Momentos dos cultos, dos encontros e da vida da igreja. Toque em uma foto para ver maior.</p>
+      </div>
+      <ul class="g-grid" role="list" data-gallery>
+        {%- for f in site.data.galeria.fotos %}
+        {%- if f.foto contains '/assets/img/fotos/f' %}{% assign file = f.foto | split: '/' | last %}{% assign base = file | split: '-' | first %}{% assign big = file | split: '-' | last | split: '.' | first %}
+        <li class="g-item"><a class="g-link" href="{{ f.foto }}" data-full="{{ base }}" data-w="{{ big }}" style="--avg:{{ f.cor | default: '#4a4a44' }}">{% include foto.html src=f.foto alt=f.descricao sizes="(max-width: 560px) 50vw, (max-width: 1080px) 33vw, 25vw" lazy=true %}</a></li>
+        {%- else %}
+        <li class="g-item"><a class="g-link" href="{{ f.foto | relative_url }}" style="--avg:{{ f.cor | default: '#4a4a44' }}">{% include foto.html src=f.foto alt=f.descricao lazy=true %}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      <p class="hint center reveal">Tem mais fotos no <a class="link" href="https://www.instagram.com/{{ site.data.geral.instagram }}/" target="_blank" rel="noopener">Instagram da igreja<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="lb" aria-label="Foto ampliada" data-lightbox>
+  <figure class="lb-fig">
+    <picture><source type="image/avif" data-lb-avif><img data-lb-img alt=""></picture>
+    <figcaption class="lb-cap"><span data-lb-alt></span><span class="lb-count" data-lb-count></span></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Foto anterior"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Próxima foto"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</dialog>
+

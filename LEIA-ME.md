@@ -1,4 +1,4 @@
-# Site da Igreja Batista Recomeço · v1
+# Site da Igreja Batista Recomeço · v2 (com editor)
 
 Site estático (HTML + CSS + JS sem dependências), seguindo o padrão técnico do time (PADRAO-TECNICO-SITES.md).
 Abre com dois cliques no `index.html` ou por qualquer servidor estático. Publicação prevista: GitHub Pages.
@@ -37,3 +37,11 @@ Abre com dois cliques no `index.html` ou por qualquer servidor estático. Public
 - Os vídeos só carregam no clique (youtube-nocookie nas playlists).
 - Fotos: 20 escolhidas da pasta enviada, sem crianças (pedido do Felipe), em `assets/img/fotos/` (AVIF + WebP, 480/960/1440–1600 px, sem EXIF). Mapa para os arquivos originais em `_fonte/fotos.json`. Galeria com lightbox (setas, ESC, arrastar no celular).
 - Página inicial: foto da igreja reunida em Quem somos, foto em Células, faixa "Culto ao vivo e fotos" antes de Visite, e link Mídia no menu e no rodapé.
+
+## v2 (21/12/2026): editor do site e endereços limpos
+- **Editor:** Pages CMS (https://app.pagescms.org). Configuração em `.pages.yml`. A igreja edita avisos, fotos, horários, textos, ministérios e pastores sem mexer em código; ao salvar, o GitHub Pages publica sozinho em 1 a 2 minutos.
+- **Acesso:** o dono do repositório entra no Pages CMS com o GitHub, abre este repositório e convida as pessoas por e-mail em *Collaborators*. Quem foi convidado entra só com o e-mail (link mágico), sem conta no GitHub.
+- **Conteúdo editável:** `_data/*.yml` (um arquivo por parte do site). Fotos enviadas vão para `assets/img/uploads/` e são reduzidas pela Action `otimizar-fotos.yml`.
+- **Site agora é Jekyll** (o GitHub Pages monta sozinho): `_layouts/base.html` (cabeçalho, rodapé), `_includes/home.html` (página inicial), `midia.html`.
+- **Endereços limpos:** `/`, `/quem-somos`, `/celulas`, `/ministerios`, `/pastores`, `/visite`, `/valores`, `/midia`… Cada seção tem um arquivo `.html` na raiz que mostra a página inicial já na seção. Endereços antigos com `.html` ou `/midia/` são corrigidos sozinhos.
+- Versões estáticas antigas guardadas em `_fonte/`.

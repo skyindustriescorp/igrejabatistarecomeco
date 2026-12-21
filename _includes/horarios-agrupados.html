@@ -1,0 +1,13 @@
+{%- comment -%} Junta horários do mesmo dia e tipo: "Domingo 10h e 19h · Culto". Resultado em `grupos` (dia|horas|tipo separados por ¦). {%- endcomment -%}
+{%- assign grupos = "" -%}{%- assign prev = "" -%}{%- assign horas = "" -%}{%- assign pd = "" -%}{%- assign pt = "" -%}
+{%- for h in site.data.geral.horarios -%}
+{%- capture hh %}{% include hora.html h=h.hora %}{% endcapture -%}
+{%- assign key = h.dia | append: "/" | append: h.tipo -%}
+{%- if key == prev -%}{%- assign horas = horas | append: " e " | append: hh -%}
+{%- else -%}
+{%- if prev != "" %}{% assign grupos = grupos | append: pd | append: "|" | append: horas | append: "|" | append: pt | append: "¦" %}{% endif -%}
+{%- assign prev = key -%}{%- assign horas = hh -%}{%- assign pd = h.dia -%}{%- assign pt = h.tipo -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if prev != "" %}{% assign grupos = grupos | append: pd | append: "|" | append: horas | append: "|" | append: pt %}{% endif -%}
+{%- assign grupos = grupos | split: "¦" -%}

@@ -1,0 +1,24 @@
+# Diminui as fotos enviadas pelo editor do site (máx. 2000 px, sem dados de GPS/EXIF) para o site continuar rápido.
+name: Otimizar fotos enviadas
+on:
+  push:
+    branches: [main]
+    paths: ['assets/img/uploads/**']
+permissions:
+  contents: write
+jobs:
+  otimizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reduzir fotos grandes
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y imagemagick >/dev/null
+          find assets/img/uploads -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +400k -print0 |
+            while IFS= read -r -d '' f; do mogrify -auto-orient -resize '2000x2000>' -strip -quality 82 "$f"; done
+      - name: Salvar
+        run: |
+          git config user.name "otimizador-de-fotos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/uploads
+          git diff --cached --quiet || (git commit -m "Otimiza fotos enviadas pelo editor" && git push)

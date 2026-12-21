@@ -6,7 +6,10 @@
   /* ---------- horários com transmissão (horário de Brasília) ----------
      O YouTube não informa "ao vivo" sem chave de API, então o site usa a agenda:
      de 15 min antes até 2h30 depois do início, a transmissão é tratada como no ar. */
-  const STREAMS = [{ d: 3, h: 19, m: 30 }, { d: 0, h: 10, m: 0 }, { d: 0, h: 19, m: 0 }];
+  const DEFAULT_STREAMS = [{ d: 3, h: 19, m: 30 }, { d: 0, h: 10, m: 0 }, { d: 0, h: 19, m: 0 }];
+  // Agenda vem do editor do site (horários marcados como "transmite"), via data-agenda no player.
+  let STREAMS = DEFAULT_STREAMS;
+  try { const a = JSON.parse(document.querySelector('[data-agenda]')?.dataset.agenda || 'null'); if (Array.isArray(a) && a.length) STREAMS = a; } catch (e) {}
   const BEFORE = 15, AFTER = 150;
   const DAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const nowBR = () => {
@@ -116,19 +119,24 @@
   let i = 0, opener = null;
   const srcs = (a, ext) => {
     const n = a.dataset.full, big = +a.dataset.w;
-    return [960, big].filter((w, k, arr) => arr.indexOf(w) === k).map(w => `../assets/img/fotos/${n}-${w}.${ext} ${w}w`).join(', ');
+    return [960, big].filter((w, k, arr) => arr.indexOf(w) === k).map(w => `/assets/img/fotos/${n}-${w}.${ext} ${w}w`).join(', ');
   };
   const show = k => {
     i = (k + links.length) % links.length;
     const a = links[i], thumb = $('img', a);
     lb.classList.add('is-swapping');
-    avif.srcset = srcs(a, 'avif'); avif.sizes = '100vw';
-    img.sizes = '100vw'; img.srcset = srcs(a, 'webp'); img.src = `../assets/img/fotos/${a.dataset.full}-960.webp`;
-    img.width = +thumb.getAttribute('width'); img.height = +thumb.getAttribute('height');
+    if (a.dataset.full) {
+      avif.srcset = srcs(a, 'avif'); avif.sizes = '100vw';
+      img.sizes = '100vw'; img.srcset = srcs(a, 'webp'); img.src = `/assets/img/fotos/${a.dataset.full}-960.webp`;
+    } else { // foto enviada pelo editor: um arquivo só
+      avif.removeAttribute('srcset'); img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = a.href;
+    }
+    const tw = +thumb.getAttribute('width'), th = +thumb.getAttribute('height');
+    if (tw && th) { img.width = tw; img.height = th; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
     img.alt = thumb.alt; alt.textContent = thumb.alt; count.textContent = `${i + 1} de ${links.length}`;
     const ready = () => lb.classList.remove('is-swapping');
     img.complete ? ready() : img.addEventListener('load', ready, { once: true });
-    [i + 1, i - 1].forEach(j => { const n = links[(j + links.length) % links.length]; const p = new Image(); p.src = `../assets/img/fotos/${n.dataset.full}-960.webp`; });
+    [i + 1, i - 1].forEach(j => { const n = links[(j + links.length) % links.length]; const p = new Image(); p.src = n.dataset.full ? `/assets/img/fotos/${n.dataset.full}-960.webp` : n.href; });
   };
   links.forEach((a, k) => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;

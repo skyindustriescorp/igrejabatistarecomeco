@@ -4,6 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Seções da página inicial que têm endereço próprio (ex.: /ministerios). Cada uma tem um arquivo .html na raiz.
+  const SECOES = ['quem-somos', 'historia', 'valores', 'missao', 'celulas', 'ministerios', 'pastores', 'visite', 'horarios', 'avisos'];
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- entrada do hero ---------- */
@@ -82,7 +84,7 @@
   addEventListener('resize', rest, { passive: true });
   document.fonts?.ready.then(rest);
   if ('IntersectionObserver' in window) {
-    const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const map = new Map(links.filter(a => SECOES.includes(a.getAttribute('href').slice(1))).map(a => [a.getAttribute('href').slice(1), a]));
     const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
     const vis = new Map();
     const spy = new IntersectionObserver(es => {
@@ -214,4 +216,31 @@
     });
     b.addEventListener('pointerleave', () => { b.style.transform = ''; r = null; });
   });
+
+  /* ---------- endereços limpos: /ministerios, /visite… rolam até a seção sem recarregar ---------- */
+  const secaoDe = path => { const id = path.replace(/^\/+|\/+$/g, ''); return SECOES.includes(id) && document.getElementById(id) ? id : null; };
+  const irPara = (id, smooth) => {
+    const el = id ? document.getElementById(id) : null;
+    if (el) el.scrollIntoView({ behavior: smooth && !reduced() ? 'smooth' : 'instant', block: 'start' });
+    else scrollTo({ top: 0, behavior: smooth && !reduced() ? 'smooth' : 'instant' });
+  };
+  if ($('#topo')) { // só na página inicial (e nas páginas de seção, que usam o mesmo conteúdo)
+    const inicial = document.body.dataset.secao;
+    if (inicial && document.getElementById(inicial)) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const go = () => irPara(inicial, false);
+      requestAnimationFrame(go); addEventListener('load', go, { once: true });
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="/"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+      const href = a.getAttribute('href');
+      const id = secaoDe(href);
+      if (!id && href !== '/') return;
+      e.preventDefault();
+      if (location.pathname !== href) history.pushState({ secao: id }, '', href);
+      irPara(id, true);
+    });
+    addEventListener('popstate', () => irPara(secaoDe(location.pathname), true));
+  }
 })();

@@ -1,0 +1,21 @@
+intro: Cada ministério é um jeito de servir. Toque em um para saber o que ele faz.
+provisorio: true
+itens:
+  - nome: Louvor
+    texto: Músicos e cantores que conduzem a igreja na adoração nos cultos e eventos.
+  - nome: Kids
+    texto: Cuida das crianças durante os cultos, com ensino da Bíblia na linguagem delas, em um lugar seguro.
+  - nome: Jovens e adolescentes
+    texto: Encontros, estudos e programações para a nova geração crescer na fé junta.
+  - nome: Casais e famílias
+    texto: Apoio e ensino para casamentos e famílias firmados em Deus.
+  - nome: Mulheres
+    texto: Comunhão, cuidado e discipulado entre mulheres de todas as idades.
+  - nome: Homens
+    texto: Homens que se reúnem para crescer na fé, na liderança da casa e no serviço.
+  - nome: Intercessão
+    texto: Um time que ora pela igreja, pelos pedidos que chegam e pelo bairro.
+  - nome: Recepção
+    texto: É quem recebe você na porta, tira dúvidas e ajuda quem chega pela primeira vez.
+  - nome: Mídia
+    texto: Som, projeção, fotos, vídeos e redes sociais da igreja.

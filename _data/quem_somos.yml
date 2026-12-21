@@ -1,0 +1,17 @@
+destaque: Somos uma igreja batista na Gardênia Azul, feita de gente comum que encontrou em Jesus a chance de começar de novo.
+texto: Acreditamos que ninguém está longe demais para recomeçar. Por isso abrimos as portas para famílias, jovens e crianças que querem conhecer a Deus, crescer na fé e caminhar juntos.
+provisorio: true
+foto: /assets/img/fotos/f08-1440.webp
+foto_descricao: A igreja reunida para uma foto no salão
+historia_intro: Como a Recomeço começou, de onde viemos e onde estamos hoje.
+historia_provisorio: true
+historia:
+  - quando: O começo
+    titulo: Um grupo, uma casa, uma oração
+    texto: "Aqui entra como a igreja nasceu: quem estava lá, onde aconteciam os primeiros encontros e o que motivou o início."
+  - quando: O caminho
+    titulo: A igreja cresce
+    texto: "Os marcos da caminhada: a chegada à Rua Monodora, os primeiros ministérios, as primeiras células."
+  - quando: Hoje
+    titulo: Uma família na Gardênia Azul
+    texto: Quem somos agora e o que Deus tem colocado no coração da igreja para os próximos anos.

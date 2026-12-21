@@ -1,0 +1,16 @@
+{%- comment -%}
+Foto responsiva. Parâmetros: src, alt, sizes, cls (classe do img), lazy (true/false), prio.
+Fotos antigas (assets/img/fotos/fNN-LARGURA.webp) têm versões 480/960 e AVIF; fotos novas enviadas pelo editor entram como estão.
+{%- endcomment -%}
+{%- assign src = include.src -%}
+{%- assign g = site.data.galeria.fotos | where: "foto", src | first -%}
+{%- capture attrs -%}{% if include.cls %} class="{{ include.cls }}"{% endif %} alt="{{ include.alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %} decoding="async"{% if include.prio %} fetchpriority="high"{% endif %}{%- endcapture -%}
+{%- if src contains '/assets/img/fotos/f' -%}
+{%- assign file = src | split: '/' | last -%}
+{%- assign base = file | split: '-' | first -%}
+{%- assign big = file | split: '-' | last | split: '.' | first | plus: 0 -%}
+{%- capture ss -%}/assets/img/fotos/{{ base }}-480.EXT 480w, /assets/img/fotos/{{ base }}-960.EXT 960w{% if big > 960 %}, /assets/img/fotos/{{ base }}-{{ big }}.EXT {{ big }}w{% endif %}{%- endcapture -%}
+<picture><source type="image/avif" srcset="{{ ss | replace: 'EXT', 'avif' }}" sizes="{{ include.sizes }}"><img src="/assets/img/fotos/{{ base }}-960.webp" srcset="{{ ss | replace: 'EXT', 'webp' }}" sizes="{{ include.sizes }}"{% if g %} width="{{ g.largura }}" height="{{ g.altura }}"{% endif %}{{ attrs }}></picture>
+{%- else -%}
+<picture><img src="{{ src | relative_url }}"{{ attrs }}></picture>
+{%- endif -%}
