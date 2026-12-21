@@ -43,5 +43,7 @@ Abre com dois cliques no `index.html` ou por qualquer servidor estático. Public
 - **Acesso:** o dono do repositório entra no Pages CMS com o GitHub, abre este repositório e convida as pessoas por e-mail em *Collaborators*. Quem foi convidado entra só com o e-mail (link mágico), sem conta no GitHub.
 - **Conteúdo editável:** `_data/*.yml` (um arquivo por parte do site). Fotos enviadas vão para `assets/img/uploads/` e são reduzidas pela Action `otimizar-fotos.yml`.
 - **Site agora é Jekyll** (o GitHub Pages monta sozinho): `_layouts/base.html` (cabeçalho, rodapé), `_includes/home.html` (página inicial), `midia.html`.
+- **Manual para a igreja:** `MANUAL-DO-EDITOR.pdf` (fonte em `_fonte/manual-do-editor.html`, gerar PDF com Chrome/Playwright).
+- **Páginas novas:** pasta `_paginas/` (uma por arquivo .md), criadas pelo editor em "Páginas extras". Endereço = nome do arquivo.
 - **Endereços limpos:** `/`, `/quem-somos`, `/celulas`, `/ministerios`, `/pastores`, `/visite`, `/valores`, `/midia`… Cada seção tem um arquivo `.html` na raiz que mostra a página inicial já na seção. Endereços antigos com `.html` ou `/midia/` são corrigidos sozinhos.
 - Versões estáticas antigas guardadas em `_fonte/`.

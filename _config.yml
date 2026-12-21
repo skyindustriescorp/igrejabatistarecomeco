@@ -18,6 +18,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .pages.yml
+  - MANUAL-DO-EDITOR.pdf
   - .github
   - vendor
 include:

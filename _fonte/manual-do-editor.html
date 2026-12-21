@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Manual do editor do site · Igreja Batista Recomeço</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm; }
+body { font: 11pt/1.55 "Figtree", "Segoe UI", Arial, sans-serif; color: #1b2416; margin: 0; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: #141f10; line-height: 1.15; }
+.capa { box-sizing: border-box; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: #141f10; color: #eef0e4; border-radius: 4mm; padding: 26mm 18mm; page-break-after: always; }
+.capa h1 { color: #eef0e4; font-size: 38pt; margin: 0 0 6mm; }
+.capa h1 em { color: #a8c23a; }
+.capa p { color: #b4bba5; font-size: 13pt; margin: 0; max-width: 140mm; }
+.capa .rod { font-size: 10pt; }
+h2 { font-size: 20pt; margin: 0 0 4mm; padding-top: 2mm; border-top: 2px solid #a8c23a; }
+h3 { font-size: 13.5pt; margin: 6mm 0 2mm; }
+section { page-break-inside: auto; margin-bottom: 8mm; }
+section.nova { page-break-before: always; }
+ol, ul { padding-left: 6mm; margin: 2mm 0; }
+li { margin: 1.2mm 0; }
+.box { border: 1px solid #d9d5c3; background: #f5f3ea; border-radius: 3mm; padding: 4mm 5mm; margin: 4mm 0; }
+.alerta { border-color: #8c7a3a; background: #fbf5dd; }
+.verde { border-color: #a8c23a; background: #f1f6df; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 10.5pt; }
+th, td { text-align: left; vertical-align: top; padding: 2.2mm 3mm; border-bottom: 1px solid #d9d5c3; }
+th { background: #ebe8da; font-weight: 600; }
+code, .k { font-family: Consolas, monospace; background: #ebe8da; padding: .3mm 1.5mm; border-radius: 1mm; font-size: 10pt; }
+b.btn { display: inline-block; background: #4d6a0c; color: #fff; font-weight: 600; padding: .3mm 2.5mm; border-radius: 3mm; font-size: 10pt; }
+.num { display: inline-block; width: 6mm; height: 6mm; border-radius: 50%; background: #4d6a0c; color: #fff; text-align: center; line-height: 6mm; font-size: 9pt; font-weight: 700; margin-right: 2mm; }
+</style></head><body>
+
+<div class="capa">
+  <div>
+    <p style="color:#a8c23a;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:9.5pt;margin-bottom:10mm">Igreja Batista Recomeço · ibrecomeco.online</p>
+    <h1>Manual do <em>editor</em> do site</h1>
+    <p>Como trocar textos, fotos, horários, avisos e criar páginas novas no site da igreja, sozinho, sem mexer em código.</p>
+  </div>
+  <p class="rod">Versão 1 · dezembro de 2026 · Guarde este manual com quem cuida do site.</p>
+</div>
+
+<section>
+<h2>1. Como funciona, em 1 minuto</h2>
+<ul>
+  <li>O site tem um <b>painel de edição</b> (o editor) em <b>app.pagescms.org</b>.</li>
+  <li>Só entra quem foi <b>convidado por e-mail</b>. Quem tem acesso ao e-mail convidado consegue editar o site.</li>
+  <li>Você muda o que quiser no painel e clica em <b class="btn">Save</b>. O site se atualiza sozinho em <b>1 a 2 minutos</b>.</li>
+  <li>Tudo o que é salvo fica guardado num histórico. Se algo der errado, dá para voltar atrás (veja a seção 9).</li>
+</ul>
+<div class="box alerta"><b>Regra da igreja:</b> não publique fotos de bebês ou crianças. Fotos de adolescentes podem.</div>
+</section>
+
+<section>
+<h2>2. Primeiro acesso</h2>
+<h3>Quem recebeu o convite</h3>
+<ol>
+  <li>Abra o e-mail com o convite do <b>Pages CMS</b> e clique no link.</li>
+  <li>Se pedir, digite o <b>mesmo e-mail</b> que recebeu o convite. Chega um novo e-mail com um link de entrada. Clique nele.</li>
+  <li>Pronto: o painel abre com o site da igreja (<span class="k">igrejabatistarecomeco</span>, ramo <span class="k">main</span>).</li>
+</ol>
+<p>Nas próximas vezes, entre em <b>app.pagescms.org</b>, informe o e-mail e clique no link que chegar. Não tem senha para decorar.</p>
+<h3>Quem administra (o responsável pelo site)</h3>
+<ol>
+  <li>Entre em <b>app.pagescms.org</b> e clique em <b>Sign in with GitHub</b>.</li>
+  <li>Abra o projeto <span class="k">igrejabatistarecomeco</span> → <b>Collaborators</b> → <b>Invite collaborator</b>.</li>
+  <li>Digite o e-mail da pessoa e envie. Para tirar o acesso de alguém, remova o e-mail na mesma tela.</li>
+</ol>
+<div class="box">Dica: o painel está em inglês, mas os campos do site estão em português. Se quiser, use o tradutor do navegador (clique com o botão direito → Traduzir).</div>
+</section>
+
+<section class="nova">
+<h2>3. O que cada item do menu do painel muda</h2>
+<table>
+<tr><th style="width:38%">Item no painel</th><th>O que muda no site</th></tr>
+<tr><td><b>Páginas extras</b></td><td>Cria páginas novas (ex.: Batismo, Escola Bíblica, Conferência). Veja a seção 6.</td></tr>
+<tr><td><b>Avisos e eventos</b></td><td>Os cartões de aviso na página inicial, logo abaixo dos horários. Sem avisos, a seção some.</td></tr>
+<tr><td><b>Fotos (página Mídia)</b></td><td>A galeria da página Mídia. As 3 primeiras fotos também aparecem na página inicial.</td></tr>
+<tr><td><b>Horários, endereço e contato</b></td><td>Horários dos cultos (em todo o site), endereço, mapa, Instagram, link de contato e canal do YouTube.</td></tr>
+<tr><td><b>Página inicial → Topo</b></td><td>A frase grande de abertura ("Inspirar, Mudar, Crescer.") e o texto abaixo dela.</td></tr>
+<tr><td><b>Página inicial → Quem somos e história</b></td><td>Texto "Quem somos", foto larga e os marcos da "Nossa história".</td></tr>
+<tr><td><b>Página inicial → Valores, missão e propósito</b></td><td>Lista de valores, frase da missão e os 3 propósitos.</td></tr>
+<tr><td><b>Página inicial → Células</b></td><td>Texto, foto, botão e os passos de "Como é um encontro".</td></tr>
+<tr><td><b>Página inicial → Ministérios</b></td><td>A lista de ministérios e o que cada um faz.</td></tr>
+<tr><td><b>Página inicial → Pastores</b></td><td>Nome, história e foto de cada pastor.</td></tr>
+<tr><td><b>Página inicial → Planeje sua visita</b></td><td>O texto de boas-vindas para quem vem pela primeira vez.</td></tr>
+</table>
+<div class="box">Os selos amarelos "Texto provisório" somem quando você desliga a opção <b>Mostrar selo…</b> daquela parte.</div>
+</section>
+
+<section>
+<h2>4. Colocar um aviso ou evento</h2>
+<ol>
+  <li>No painel, clique em <b>Avisos e eventos</b>.</li>
+  <li>Em <b>Avisos</b>, clique em <b>+ Add an entry</b> (adicionar).</li>
+  <li>Preencha o <b>Título</b> (obrigatório). Se quiser: <b>Data</b> (escreva como deve aparecer, ex.: <i>Sábado, 15 de março · 19h</i>), <b>Texto</b>, <b>Foto</b> e um <b>Link</b> com o texto do botão.</li>
+  <li>Clique em <b class="btn">Save</b>. Em 1 a 2 minutos o aviso aparece no site.</li>
+</ol>
+<p><b>Para tirar um aviso que já passou:</b> abra o aviso, clique nos três pontinhos ao lado dele → <b>Remove</b> → <b class="btn">Save</b>.</p>
+<p><b>Para mudar a ordem:</b> arraste o aviso pela alça ao lado dele. O de cima aparece primeiro.</p>
+</section>
+
+<section>
+<h2>5. Fotos</h2>
+<h3>Adicionar fotos na galeria</h3>
+<ol>
+  <li>Clique em <b>Fotos (página Mídia)</b> → <b>+ Add an entry</b>.</li>
+  <li>No campo <b>Foto</b>, clique e envie a foto do computador ou do celular (ou escolha uma que já foi enviada).</li>
+  <li>Em <b>Descrição da foto</b>, escreva em poucas palavras o que aparece (ex.: <i>Louvor no culto de domingo</i>). Isso ajuda quem tem deficiência visual e o Google.</li>
+  <li>Clique em <b class="btn">Save</b>.</li>
+</ol>
+<h3>Trocar uma foto que já existe</h3>
+<p>Abra a parte do site (ex.: <b>Células</b>), clique na foto atual, escolha outra e salve.</p>
+<div class="box verde"><b>Dicas de foto:</b> fotos na horizontal ficam melhores; para pastores, prefira foto na vertical. Pode enviar a foto do celular: o site diminui o tamanho sozinho. Evite prints de tela e fotos tremidas.</div>
+<div class="box alerta">Não publique fotos de bebês ou crianças.</div>
+</section>
+
+<section class="nova">
+<h2>6. Criar uma página nova</h2>
+<ol>
+  <li>Clique em <b>Páginas extras</b> → <b>Nova página</b>.</li>
+  <li><b>Título da página</b>: o endereço nasce dele. Ex.: título <i>Batismo</i> vira <b>ibrecomeco.online/batismo</b>.</li>
+  <li>Preencha se quiser: <b>Frase abaixo do título</b>, <b>Foto de capa</b>, o <b>Texto da página</b> (tem botões de negrito, títulos, listas, links e foto no meio do texto), <b>Fotos</b> (galeria no fim) e um <b>Botão no fim</b> (ex.: <i>Quero me inscrever</i> + link).</li>
+  <li>Marque <b>Mostrar no menu do topo</b> se a página for importante. Use <b>Nome curto no menu</b> se o título for grande. <b>Ordem</b> define a posição (1 = primeiro).</li>
+  <li>Deixe <b>Publicada</b> ligado e clique em <b class="btn">Save</b>.</li>
+</ol>
+<div class="box"><b>Atenção:</b> não use para páginas novas títulos que já existem no site: <i>Quem somos, Células, Ministérios, Pastores, Valores, Missão, História, Horários, Visite, Avisos, Mídia</i>.</div>
+<p><b>Esconder uma página sem apagar:</b> desligue <b>Publicada</b> e salve. <b>Apagar de vez:</b> na lista de páginas, três pontinhos → <b>Delete</b>.</p>
+<p>A página "Exemplo de página" é só um modelo e fica escondida. Pode usá-la como base.</p>
+</section>
+
+<section>
+<h2>7. Horários, endereço e contato</h2>
+<ul>
+  <li><b>Horários:</b> cada culto é uma linha com <b>Dia</b>, <b>Hora</b> (sempre no formato <span class="k">19:30</span>), <b>Tipo</b> (ex.: Culto, Oração) e se é <b>Transmitido ao vivo no YouTube</b>. Mudou aqui, muda no site todo: topo, "Planeje sua visita", rodapé e o aviso de "ao vivo" da página Mídia.</li>
+  <li><b>Link de contato:</b> hoje abre o Instagram. Para usar WhatsApp, troque por <span class="k">https://wa.me/55DDNUMERO</span> (ex.: <span class="k">https://wa.me/5521999999999</span>) e mude <b>Nome do contato</b> para <i>WhatsApp</i>.</li>
+  <li><b>Endereço completo</b> é o que vai para o mapa e para o botão "Copiar endereço".</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Textos: dicas rápidas</h2>
+<ul>
+  <li>Na <b>Missão</b>, a palavra entre asteriscos fica em verde: <span class="k">para que *recomecem*</span>.</li>
+  <li>Nos campos de texto, <span class="k">**palavra**</span> deixa em <b>negrito</b>.</li>
+  <li>Prefira frases curtas. No celular, textos longos cansam.</li>
+  <li>Revise antes de salvar: o que for salvo vai para o ar.</li>
+</ul>
+</section>
+
+<section class="nova">
+<h2>9. Algo deu errado?</h2>
+<table>
+<tr><th style="width:42%">Problema</th><th>O que fazer</th></tr>
+<tr><td>Salvei, mas o site não mudou.</td><td>Espere 2 minutos e atualize a página (no celular, puxe a tela para baixo). Se ainda não mudou, abra o site numa aba anônima.</td></tr>
+<tr><td>Apaguei algo sem querer.</td><td>Não se preocupe: tudo fica no histórico. Peça ao responsável pelo site para voltar a versão anterior.</td></tr>
+<tr><td>O painel não deixa salvar.</td><td>Veja se algum campo obrigatório ficou vazio (fica marcado em vermelho) ou se a hora está no formato <span class="k">19:30</span>.</td></tr>
+<tr><td>Não chegou o e-mail de entrada.</td><td>Olhe a caixa de spam. Confirme se é o mesmo e-mail que recebeu o convite.</td></tr>
+<tr><td>A foto ficou cortada.</td><td>Os quadros do site cortam as bordas. Use fotos com o assunto no meio.</td></tr>
+<tr><td>Quero mudar cores, fontes ou o desenho do site.</td><td>Isso não é feito pelo editor. Fale com o responsável pelo site.</td></tr>
+</table>
+<div class="box verde"><b>Resumo:</b> entrar em app.pagescms.org → escolher a parte do site → mudar → <b class="btn">Save</b> → esperar 1 a 2 minutos.</div>
+</section>
+</body></html>
