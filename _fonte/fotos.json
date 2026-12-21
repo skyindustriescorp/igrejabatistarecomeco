@@ -1,0 +1,261 @@
+[
+ {
+  "name": "f01",
+  "src": 2,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#504a44",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Homem e mulheres de mãos levantadas em adoração durante o culto"
+ },
+ {
+  "name": "f02",
+  "src": 64,
+  "w": 4096,
+  "h": 3072,
+  "avg": "#3f3761",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Mulher de vestido vermelho dança diante do palco iluminado de azul, com a cruz ao fundo"
+ },
+ {
+  "name": "f03",
+  "src": 4,
+  "w": 1080,
+  "h": 758,
+  "avg": "#817e61",
+  "ws": [
+   480,
+   960,
+   1080
+  ],
+  "alt": "Abraço apertado entre um voluntário da recepção, de colete verde, e uma jovem"
+ },
+ {
+  "name": "f04",
+  "src": 20,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#554a3b",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Músico canta e toca violão no palco"
+ },
+ {
+  "name": "f06",
+  "src": 77,
+  "w": 3024,
+  "h": 2268,
+  "avg": "#544d4b",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Pregador de camisa listrada fala ao microfone"
+ },
+ {
+  "name": "f08",
+  "src": 29,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#413635",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "A igreja reunida para uma foto no salão"
+ },
+ {
+  "name": "f09",
+  "src": 78,
+  "w": 1080,
+  "h": 810,
+  "avg": "#444646",
+  "ws": [
+   480,
+   960,
+   1080
+  ],
+  "alt": "Jovem de braços abertos diante do palco com a cruz iluminada"
+ },
+ {
+  "name": "f11",
+  "src": 21,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#4c4945",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Duas mulheres se abraçam no salão"
+ },
+ {
+  "name": "f12",
+  "src": 50,
+  "w": 2371,
+  "h": 1778,
+  "avg": "#4b4340",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Líder de louvor com violão levanta as mãos no palco"
+ },
+ {
+  "name": "f14",
+  "src": 36,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#4d443e",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Mulher de mãos levantadas em oração"
+ },
+ {
+  "name": "f15",
+  "src": 74,
+  "w": 1448,
+  "h": 1086,
+  "avg": "#7f7d72",
+  "ws": [
+   480,
+   960,
+   1448
+  ],
+  "alt": "Voluntário da recepção cumprimenta um visitante na entrada"
+ },
+ {
+  "name": "f16",
+  "src": 59,
+  "w": 960,
+  "h": 720,
+  "avg": "#6e594d",
+  "ws": [
+   480,
+   960
+  ],
+  "alt": "Grupo de mulheres de camiseta rosa reunidas em um encontro"
+ },
+ {
+  "name": "f17",
+  "src": 15,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#7a7067",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Banda de louvor com violão e teclado"
+ },
+ {
+  "name": "f18",
+  "src": 65,
+  "w": 3646,
+  "h": 2735,
+  "avg": "#502d68",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Mulher de vermelho adora de braços erguidos sob a luz azul do palco"
+ },
+ {
+  "name": "f20",
+  "src": 0,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#413c3a",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Pastor fala ao microfone diante de uma mesa com pães e frutas"
+ },
+ {
+  "name": "f23",
+  "src": 57,
+  "w": 2424,
+  "h": 1817,
+  "avg": "#4d504f",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Duas pessoas se abraçam no fim do culto"
+ },
+ {
+  "name": "f24",
+  "src": 30,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#403f3e",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Dançarina gira um tecido transparente durante o louvor"
+ },
+ {
+  "name": "f25",
+  "src": 26,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#6a4647",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Voluntários de camisa vermelha conversam na rua, à noite, durante uma ação da igreja"
+ },
+ {
+  "name": "f27",
+  "src": 51,
+  "w": 3024,
+  "h": 2268,
+  "avg": "#5e605b",
+  "ws": [
+   480,
+   960,
+   1600
+  ],
+  "alt": "Voluntária da recepção, de colete verde, recebe uma visitante sorrindo"
+ },
+ {
+  "name": "f28",
+  "src": 39,
+  "w": 1440,
+  "h": 1080,
+  "avg": "#434442",
+  "ws": [
+   480,
+   960,
+   1440
+  ],
+  "alt": "Grupo de jovens de camiseta azul apresentado no palco"
+ }
+]

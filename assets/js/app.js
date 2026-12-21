@@ -65,7 +65,7 @@
   /* ---------- pílula do menu (Tab Pill Glide) + seção atual ---------- */
   const pill = $('.nav-pill');
   const links = panel ? $$('a:not(.btn)', panel) : [];
-  let current = null;
+  let current = links.find(a => a.getAttribute('aria-current') === 'page') || null; // página atual (ex.: Mídia)
   const place = (a, instant) => {
     if (!pill) return;
     if (!a || mqMobile.matches) { pill.style.opacity = 0; return; }
