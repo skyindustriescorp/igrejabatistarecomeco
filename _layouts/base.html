@@ -84,6 +84,10 @@
         <a href="/celulas">Células</a>
         <a href="/ministerios">Ministérios</a>
         <a href="/pastores">Pastores</a>
+        {%- assign menu_extra = site.paginas | where: "no_menu", true | sort: "ordem" %}
+        {%- for pg in menu_extra %}
+        <a href="{{ pg.url }}"{% if page.url == pg.url %} aria-current="page" class="is-current"{% endif %}>{{ pg.titulo_menu | default: pg.title }}</a>
+        {%- endfor %}
         <a href="/midia"{% if page.body_class == 'page-midia' %} aria-current="page" class="is-current"{% endif %}>Mídia</a>
         <a class="btn btn-sm btn-leaf menu-cta" href="/visite" data-magnetic>Planeje sua visita<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -115,6 +119,10 @@
         <li><a href="/celulas">Células</a></li>
         <li><a href="/ministerios">Ministérios</a></li>
         <li><a href="/pastores">Pastores</a></li>
+        {%- assign rodape_extra = site.paginas | where: "no_rodape", true | sort: "ordem" %}
+        {%- for pg in rodape_extra %}
+        <li><a href="{{ pg.url }}">{{ pg.titulo_menu | default: pg.title }}</a></li>
+        {%- endfor %}
         <li><a href="/midia">Mídia</a></li>
         <li><a href="https://www.youtube.com/channel/{{ geral.youtube_canal }}" target="_blank" rel="noopener">YouTube<span class="sr-only"> (abre em nova aba)</span></a></li>
         <li><a href="https://www.instagram.com/{{ geral.instagram }}/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
@@ -130,7 +138,7 @@
 <div class="toast" role="status" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="toast-txt"></span></div>
 
 <script src="/assets/js/app.js" defer></script>
-{%- if page.body_class == 'page-midia' %}
+{%- if page.body_class == 'page-midia' or page.galeria.size > 0 %}
 <script src="/assets/js/midia.js" defer></script>
 {%- endif %}
 </body>

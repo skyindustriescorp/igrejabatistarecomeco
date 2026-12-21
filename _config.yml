@@ -4,6 +4,14 @@ title: Igreja Batista Recomeço
 url: https://ibrecomeco.online
 lang: pt-BR
 markdown: kramdown
+# Páginas criadas pelo editor (pasta _paginas). Endereço = nome da página, sem .html.
+collections:
+  paginas:
+    output: true
+    permalink: /:name
+defaults:
+  - scope: { type: paginas }
+    values: { layout: pagina }
 exclude:
   - LEIA-ME.md
   - README.md

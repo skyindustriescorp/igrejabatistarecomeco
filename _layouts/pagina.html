@@ -1,0 +1,63 @@
+---
+layout: base
+---
+{%- comment -%} Página criada pelo editor do site (pasta _paginas). {%- endcomment -%}
+<main id="conteudo" class="pg">
+
+  <section class="pg-top" aria-labelledby="pg-t">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap pg-top-in">
+      <p class="kicker">{{ site.data.geral.nome }}</p>
+      <h1 class="h2 light" id="pg-t">{{ page.title }}</h1>
+      {%- if page.subtitulo and page.subtitulo != "" %}
+      <p class="lead pg-sub">{{ page.subtitulo }}</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  {%- if page.capa and page.capa != "" %}
+  <figure class="wrap pg-cover">{% include foto.html src=page.capa alt=page.capa_descricao sizes="(max-width: 1280px) 100vw, 1280px" prio=true %}</figure>
+  {%- endif %}
+
+  {%- assign corpo = content | strip %}
+  {%- if corpo != "" %}
+  <section class="wrap pg-body">
+    <div class="prose">{{ content }}</div>
+  </section>
+  {%- endif %}
+
+  {%- if page.galeria.size > 0 %}
+  <section class="wrap pg-gallery" aria-label="Fotos">
+    <ul class="g-grid" role="list" data-gallery>
+      {%- for f in page.galeria %}
+      {%- if f.foto and f.foto != "" %}
+      {%- if f.foto contains '/assets/img/fotos/f' %}{% assign file = f.foto | split: '/' | last %}{% assign base = file | split: '-' | first %}{% assign big = file | split: '-' | last | split: '.' | first %}
+      <li class="g-item"><a class="g-link" href="{{ f.foto }}" data-full="{{ base }}" data-w="{{ big }}">{% include foto.html src=f.foto alt=f.descricao sizes="(max-width: 560px) 50vw, (max-width: 1080px) 33vw, 25vw" lazy=true %}</a></li>
+      {%- else %}
+      <li class="g-item"><a class="g-link" href="{{ f.foto | relative_url }}">{% include foto.html src=f.foto alt=f.descricao lazy=true %}</a></li>
+      {%- endif %}
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if page.botao_texto and page.botao_texto != "" and page.botao_link and page.botao_link != "" %}
+  <div class="wrap pg-cta">
+    <a class="btn btn-leaf" href="{{ page.botao_link }}"{% if page.botao_link contains '://' %} target="_blank" rel="noopener"{% endif %} data-magnetic>{{ page.botao_texto }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  {%- endif %}
+
+</main>
+
+{%- if page.galeria.size > 0 %}
+<dialog class="lb" aria-label="Foto ampliada" data-lightbox>
+  <figure class="lb-fig">
+    <picture><source type="image/avif" data-lb-avif><img data-lb-img alt=""></picture>
+    <figcaption class="lb-cap"><span data-lb-alt></span><span class="lb-count" data-lb-count></span></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Foto anterior"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Próxima foto"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</dialog>
+{%- endif %}

@@ -8,6 +8,49 @@ media:
 
 settings:
   content:
+  - name: paginas
+    label: Páginas extras
+    icon: File01
+    type: collection
+    path: _paginas
+    filename: "{primary}.md"
+    view:
+      fields: [title, published, no_menu]
+    create:
+      label: Nova página
+    fields:
+      - name: title
+        label: Título da página
+        description: "O endereço da página nasce do título. Ex.: título *Batismo* vira **ibrecomeco.online/batismo**."
+        type: string
+        required: true
+      - { name: subtitulo, label: Frase abaixo do título, type: text }
+      - name: published
+        label: Publicada
+        description: Desligue para esconder a página do site sem apagar.
+        type: boolean
+        default: true
+      - { name: no_menu, label: Mostrar no menu do topo, type: boolean, default: false }
+      - { name: titulo_menu, label: "Nome curto no menu (opcional)", type: string }
+      - { name: no_rodape, label: Mostrar no rodapé, type: boolean, default: true }
+      - { name: ordem, label: "Ordem no menu (1 = primeiro)", type: number, default: 10 }
+      - { name: capa, label: Foto de capa (opcional), type: image }
+      - { name: capa_descricao, label: Descrição da foto de capa, type: string }
+      - name: body
+        label: Texto da página
+        description: Use os botões para negrito, títulos, listas, links e fotos no meio do texto.
+        type: rich-text
+      - name: galeria
+        label: Fotos (galeria no fim da página)
+        description: "**Não publique fotos de crianças.**"
+        type: object
+        list: { collapsible: true }
+        fields:
+          - { name: foto, label: Foto, type: image, required: true }
+          - { name: descricao, label: Descrição da foto, type: string, required: true }
+      - { name: botao_texto, label: "Botão no fim (texto, opcional)", type: string }
+      - { name: botao_link, label: "Botão no fim (link)", type: string }
+
     merge: true
 
 content:
